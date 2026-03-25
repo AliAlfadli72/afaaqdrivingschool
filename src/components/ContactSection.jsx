@@ -1,125 +1,170 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, MessageSquare } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "@iconify/react";
 
 export default function ContactSection() {
-    const contactInfo = [
-        {
-            icon: <MapPin size={24} />,
-            title: "العنوان",
-            details: "دمشق – شارع ابن عساكر – مقابل كازية مدخل شارع الأمين",
-        },
-        {
-            icon: <Phone size={24} />,
-            title: "رقم الهاتف",
-            details: "+963 020 854 968",
-        },
-        {
-            icon: <Mail size={24} />,
-            title: "البريد الإلكتروني",
-            details: "ayazanalali@gmail.com",
-        },
-    ];
+  const { t } = useTranslation();
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
 
-    return (
-        <section id="contact" className="py-24 bg-white relative">
-            <div className="container mx-auto px-6 lg:px-12">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    {/* Info Side */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <span className="text-primary font-bold tracking-wider uppercase bg-primary/10 px-4 py-2 rounded-full text-sm inline-block mb-4">
-                            معلومات التواصل
-                        </span>
-                        <h2 className="text-4xl lg:text-5xl font-black text-dark mb-6 leading-tight">
-                            لا تتردد في <span className="text-gradient">التواصل معنا</span>
-                        </h2>
-                        <p className="text-gray-600 text-lg mb-10 leading-relaxed">
-                            فريقنا جاهز للإجابة على كافة استفساراتكم ومساعدتكم في اختيار البرنامج التدريبي الأنسب لكم.
-                        </p>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 4000);
+    setForm({ name: "", phone: "", email: "", message: "" });
+  };
 
-                        <div className="space-y-8 mb-10">
-                            {contactInfo.map((info, idx) => (
-                                <div key={idx} className="flex items-center gap-6 group">
-                                    <div className="w-16 h-16 rounded-full bg-grayLight flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-sm group-hover:shadow-md">
-                                        {info.icon}
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold text-dark group-hover:text-primary transition-colors">
-                                            {info.title}
-                                        </h4>
-                                        <p className="text-gray-500">{info.details}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+  return (
+    <section id="contact" className="section-padding bg-white">
+      <div className="container mx-auto px-6 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-14"
+        >
+          <span className="inline-block bg-primaryUltraLight text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            تواصل معنا
+          </span>
+          <h2 className="text-3xl lg:text-5xl font-black text-dark mb-4">
+            {t("contact.title")}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-xl mx-auto">
+            {t("contact.subtitle")}
+          </p>
+        </motion.div>
 
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            href="https://wa.me/963020854968" // Placeholder
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold text-lg shadow-premium hover:shadow-[#25D366]/40 transition-all w-full md:w-auto justify-center"
-                        >
-                            <MessageSquare size={24} />
-                            تواصل عبر واتساب
-                        </motion.a>
-                    </motion.div>
-
-                    {/* Form / Map Placeholder */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.8 }}
-                        className="bg-grayLight p-8 lg:p-12 rounded-3xl shadow-lg border border-gray-100"
-                    >
-                        <h3 className="text-2xl font-bold text-dark mb-8">أرسل لنا رسالة</h3>
-                        <form className="space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">الاسم الكامل</label>
-                                    <input
-                                        type="text"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all bg-white"
-                                        placeholder="الاسم"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-700 mb-2">رقم الهاتف</label>
-                                    <input
-                                        type="tel"
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all bg-white direction-ltr"
-                                        placeholder="09xx xxx xxx"
-                                    />
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-semibold text-gray-700 mb-2">الرسالة</label>
-                                <textarea
-                                    rows="4"
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all bg-white resize-none"
-                                    placeholder="كيف يمكننا مساعدتك؟"
-                                ></textarea>
-                            </div>
-
-                            <motion.button
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                type="button"
-                                className="w-full bg-dark text-white py-4 rounded-xl font-bold text-lg hover:bg-black shadow-md hover:shadow-premium-hover transition-all"
-                            >
-                                إرسال الرسالة
-                            </motion.button>
-                        </form>
-                    </motion.div>
+        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 shadow-card border border-gray-100 flex flex-col gap-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-semibold text-dark">{t("contact.name")}</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder={t("contact.name")}
+                    className="border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all"
+                  />
                 </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-semibold text-dark">{t("contact.phone")}</label>
+                  <input
+                    type="tel"
+                    required
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    placeholder="+965 XXXX XXXX"
+                    className="border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-semibold text-dark">{t("contact.email")}</label>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="email@example.com"
+                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-semibold text-dark">{t("contact.message")}</label>
+                <textarea
+                  required
+                  rows={4}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  placeholder={t("contact.message")}
+                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all resize-none"
+                />
+              </div>
+
+              {submitted && (
+                <div className="bg-green-50 text-primary text-sm font-semibold px-4 py-3 rounded-xl flex items-center gap-2">
+                  <Icon icon="mdi:check-circle" width={18} />
+                  تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.
+                </div>
+              )}
+
+              <motion.button
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                type="submit"
+                className="bg-green-gradient text-white font-bold py-3.5 rounded-xl text-base shadow-premium hover:shadow-premium-hover transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <Icon icon="mdi:send" width={20} />
+                {t("contact.send")}
+              </motion.button>
+            </form>
+          </motion.div>
+
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="flex flex-col gap-6"
+          >
+            {/* Info cards */}
+            {[
+              { icon: "mdi:phone", label: t("contact.phone_label"), value: "+965 1234 5678", href: "tel:+96512345678" },
+              { icon: "mdi:email", label: t("contact.email_label"), value: "info@afaqschool.com", href: "mailto:info@afaqschool.com" },
+              { icon: "mdi:map-marker", label: "العنوان", value: "الكويت، شارع الخليج العربي", href: "#" },
+            ].map((info) => (
+              <a
+                key={info.label}
+                href={info.href}
+                className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-card border border-gray-100 hover:border-primary/20 hover:shadow-card-hover transition-all duration-300 group"
+              >
+                <div className="bg-primaryUltraLight w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                  <Icon icon={info.icon} className="text-primary group-hover:text-white transition-colors" width={22} />
+                </div>
+                <div>
+                  <div className="text-xs text-gray-400 mb-0.5">{info.label}</div>
+                  <div className="font-bold text-dark text-sm">{info.value}</div>
+                </div>
+              </a>
+            ))}
+
+            {/* WhatsApp CTA */}
+            <a
+              href="https://wa.me/96512345678"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-3 bg-[#25D366] text-white font-bold py-4 rounded-2xl shadow-card hover:shadow-lg transition-all duration-300"
+            >
+              <Icon icon="mdi:whatsapp" width={24} />
+              {t("contact.whatsapp")}
+            </a>
+
+            {/* Map */}
+            <div className="rounded-2xl overflow-hidden shadow-card border border-gray-100 h-48">
+              <iframe
+                title="موقع مدرسة آفاق"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115044.24297065827!2d47.899323!3d29.311166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9b0a0d5d4151%3A0x26da21c2b8cdc59b!2sKuwait%20City!5e0!3m2!1sar!2skw!4v1680000000000!5m2!1sar!2skw"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+              />
             </div>
-        </section>
-    );
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }

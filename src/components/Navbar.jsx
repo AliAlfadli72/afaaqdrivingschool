@@ -1,75 +1,130 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X, Car } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Icon } from "@iconify/react";
+import { useTranslation } from "react-i18next";
+import clsx from "clsx";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t, i18n } = useTranslation();
+  const location = useLocation();
+
+  const isAr = i18n.language === "ar";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const toggleLang = () => {
+    const newLang = isAr ? "en" : "ar";
+    i18n.changeLanguage(newLang);
+  };
+
   const navLinks = [
-    { name: "الرئيسية", path: "/" },
-    { name: "من نحن", path: "/#about" },
-    { name: "الخدمات", path: "/#services" },
-    { name: "التسجيل", path: "/#steps" },
-    { name: "تواصل معنا", path: "/contact" },
+    { name: t("nav.home"), path: "/" },
+    { name: t("nav.about"), path: "/about" },
+    { name: t("nav.courses"), path: "/courses" },
+    { name: t("nav.contact"), path: "/contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 w-full z-40 transition-all duration-300 ${scrolled ? "bg-white shadow-premium py-3" : "bg-white/90 backdrop-blur-md py-5"
-        }`}
+      className={clsx(
+        "fixed top-0 w-full z-50 transition-all duration-500",
+        scrolled
+          ? "bg-white/95 backdrop-blur-xl shadow-premium py-3 border-b border-gray-100"
+          : "bg-white/80 backdrop-blur-md py-5"
+      )}
     >
       <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="bg-primary text-white p-2 rounded-lg group-hover:rotate-12 transition-transform">
-            <Car size={28} />
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="relative bg-green-gradient p-2.5 rounded-xl shadow-glow group-hover:scale-110 transition-transform duration-300">
+            <Icon icon="mdi:car-key" className="text-white" width={26} />
+            <div className="absolute inset-0 bg-white/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
-          <span className="text-xl lg:text-2xl font-bold text-dark group-hover:text-primary transition-colors">
-            مدرسة <span className="text-primary">آفاق</span>
-          </span>
+          <div className="flex flex-col leading-tight">
+            <span className="text-lg font-bold text-dark">
+              مدرسة <span className="text-gradient">آفاق</span>
+            </span>
+            <span className="text-[10px] text-gray-400 font-medium tracking-wide">
+              {isAr ? "لتعليم القيادة" : "Driving School"}
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           <div className="flex gap-6">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.path}
-                className="text-dark font-semibold hover:text-primary transition-colors relative group"
+                to={link.path}
+                className={clsx(
+                  "font-semibold text-sm transition-all duration-200 relative group",
+                  location.pathname === link.path
+                    ? "text-primary"
+                    : "text-dark hover:text-primary"
+                )}
               >
                 {link.name}
-                <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
-              </a>
+                <span
+                  className={clsx(
+                    "absolute -bottom-1 h-0.5 bg-green-gradient transition-all duration-300 rounded-full",
+                    isAr ? "right-0" : "left-0",
+                    location.pathname === link.path
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  )}
+                />
+              </Link>
             ))}
           </div>
-          <motion.a
-            href="/#contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-primary text-white px-6 py-2 rounded-full font-bold shadow-md hover:shadow-premium-hover hover:bg-primaryDark transition-all"
+
+          {/* Language Switcher */}
+          <button
+            onClick={toggleLang}
+            className="flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-3 py-1.5 transition-all duration-200"
           >
-            سجل الآن
-          </motion.a>
+            <Icon icon="mdi:translate" width={16} />
+            {t("nav.lang")}
+          </button>
+
+          {/* CTA Button */}
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+            <Link
+              to="/contact"
+              className="bg-green-gradient text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-premium hover:shadow-premium-hover transition-all duration-300"
+            >
+              {t("nav.register")}
+            </Link>
+          </motion.div>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-dark hover:text-primary transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        {/* Mobile: lang + hamburger */}
+        <div className="md:hidden flex items-center gap-3">
+          <button
+            onClick={toggleLang}
+            className="text-gray-600 hover:text-primary transition-colors"
+          >
+            <Icon icon="mdi:translate" width={22} />
+          </button>
+          <button
+            className="text-dark hover:text-primary transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <Icon icon={isOpen ? "mdi:close" : "mdi:menu"} width={28} />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -79,26 +134,30 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
             className="md:hidden bg-white border-t border-gray-100 shadow-xl overflow-hidden"
           >
-            <div className="flex flex-col p-6 gap-4">
+            <div className="flex flex-col p-6 gap-3">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className="text-dark font-medium hover:text-primary transition-colors block border-b border-gray-50 pb-2"
+                  to={link.path}
+                  className={clsx(
+                    "font-semibold text-base py-2 border-b border-gray-50 transition-colors",
+                    location.pathname === link.path
+                      ? "text-primary"
+                      : "text-dark hover:text-primary"
+                  )}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <a
-                href="/#contact"
-                onClick={() => setIsOpen(false)}
-                className="bg-primary text-white text-center px-6 py-3 rounded-full font-bold shadow-md mt-2"
+              <Link
+                to="/contact"
+                className="bg-green-gradient text-white text-center px-6 py-3 rounded-full font-bold shadow-md mt-2"
               >
-                سجل الآن
-              </a>
+                {t("nav.register")}
+              </Link>
             </div>
           </motion.div>
         )}

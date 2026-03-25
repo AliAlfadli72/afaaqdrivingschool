@@ -1,97 +1,76 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Car, Calendar, Zap, GraduationCap } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "@iconify/react";
+
+const features = [
+  { icon: "mdi:shield-star", colorClass: "bg-green-50 text-primary", key: "feat1" },
+  { icon: "mdi:steering", colorClass: "bg-blue-50 text-blue-500", key: "feat2" },
+  { icon: "mdi:car-multiple", colorClass: "bg-amber-50 text-amber-500", key: "feat3" },
+  { icon: "mdi:calendar-check", colorClass: "bg-purple-50 text-purple-500", key: "feat4" },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
 
 export default function WhyChooseUsSection() {
-    const features = [
-        {
-            icon: <ShieldCheck size={40} />,
-            title: "تدريب عملي مباشر",
-            description: "نحرص على بناء مهاراتك من خلال التدريب المباشر على القيادة في ظروف حقيقية.",
-        },
-        {
-            icon: <Car size={40} />,
-            title: "سيارات تدريب مجهزة",
-            description: "نمتلك أسطولاً من السيارات الحديثة والمجهزة بأحدث وسائل الأمان.",
-        },
-        {
-            icon: <Calendar size={40} />,
-            title: "مواعيد مرنة",
-            description: "اختر الأوقات التي تناسب جدولك بكل راحة ومرونة.",
-        },
-        {
-            icon: <Zap size={40} />,
-            title: "تسجيل سريع",
-            description: "إجراءات تسجيل سهلة وسريعة دون أي تعقيدات.",
-        },
-        {
-            icon: <GraduationCap size={40} />,
-            title: "متابعة حتى اكتساب الثقة",
-            description: "نرافقك خطوة بخطوة حتى تصبح قادراً على القيادة بثقة تامة.",
-        },
-    ];
+  const { t } = useTranslation();
 
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
+  return (
+    <section className="section-padding bg-white">
+      <div className="container mx-auto px-6 lg:px-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <span className="inline-block bg-primaryUltraLight text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            مميزاتنا
+          </span>
+          <h2 className="text-3xl lg:text-5xl font-black text-dark mb-4">
+            {t("why.title")}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+            {t("why.subtitle")}
+          </p>
+        </motion.div>
 
-    const item = {
-        hidden: { opacity: 0, y: 30 },
-        show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } },
-    };
+        {/* Feature Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feat, i) => (
+            <motion.div
+              key={feat.key}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative bg-white rounded-3xl p-8 shadow-card hover:shadow-card-hover border border-gray-100 hover:border-primary/20 transition-all duration-300 card-hover text-center"
+            >
+              {/* Icon */}
+              <div
+                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${feat.colorClass} mb-6 group-hover:scale-110 transition-transform duration-300`}
+              >
+                <Icon icon={feat.icon} width={32} />
+              </div>
 
-    return (
-        <section id="features" className="py-24 bg-grayLight relative">
-            <div className="container mx-auto px-6 lg:px-12">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        className="text-primary font-bold tracking-wider uppercase bg-primary/10 px-4 py-2 rounded-full text-sm inline-block mb-4"
-                    >
-                        مزايا المدرسة
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="text-4xl lg:text-5xl font-black text-dark"
-                    >
-                        لماذا نحن <span className="text-gradient">الخيار الأفضل؟</span>
-                    </motion.h2>
-                </div>
+              <h3 className="text-lg font-bold text-dark mb-3">
+                {t(`why.${feat.key}`)}
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                {t(`why.${feat.key}Desc`)}
+              </p>
 
-                <motion.div
-                    variants={container}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center"
-                >
-                    {features.map((feature, index) => (
-                        <motion.div
-                            key={index}
-                            variants={item}
-                            whileHover={{ y: -10 }}
-                            className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 hover:shadow-premium-hover transition-all group flex flex-col items-center text-center"
-                        >
-                            <div className="w-20 h-20 bg-primary/5 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300 mb-6">
-                                {feature.icon}
-                            </div>
-                            <h3 className="text-xl font-bold text-dark mb-4 group-hover:text-primary transition-colors">
-                                {feature.title}
-                            </h3>
-                            <p className="text-gray-600 leading-relaxed text-sm">
-                                {feature.description}
-                            </p>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </div>
-        </section>
-    );
+              {/* Hover accent */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-green-gradient rounded-t-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

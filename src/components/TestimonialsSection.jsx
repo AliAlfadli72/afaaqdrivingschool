@@ -1,83 +1,127 @@
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+import { Icon } from "@iconify/react";
+import "swiper/css";
+import "swiper/css/pagination";
+
+const testimonials = [
+  {
+    name: "أحمد الكندي",
+    role: "طالب - حصل على رخصته",
+    text: "تجربة رائعة مع مدرسة آفاق، المدربون محترفون جداً والشرح واضح. حصلت على رخصتي من أول اختبار!",
+    rating: 5,
+    avatar: "/student.png",
+  },
+  {
+    name: "سارة المطيري",
+    role: "طالبة - دورة خاصة",
+    text: "انصح الكل بمدرسة آفاق، الجو مريح والمدرب صبور جداً معي. الأسعار معقولة والخدمة ممتازة.",
+    rating: 5,
+    avatar: "/student.png",
+  },
+  {
+    name: "محمد العجمي",
+    role: "طالب - دورة مبتدئ",
+    text: "من أفضل مدارس القيادة في المنطقة، التعليم منهجي وممتاز. السيارات حديثة ونظيفة جداً.",
+    rating: 5,
+    avatar: "/student.png",
+  },
+  {
+    name: "نور الرشيدي",
+    role: "طالبة - تحضير نظري",
+    text: "المواد النظرية شاملة جداً وساعدتني أفهم كل قواعد المرور. نجحت من أول محاولة الحمد لله.",
+    rating: 5,
+    avatar: "/student.png",
+  },
+];
 
 export default function TestimonialsSection() {
-    const testimonials = [
-        {
-            name: "أحمد ياسين",
-            role: "متدرب فئة ج",
-            review: "تجربة رائعة بكل المقاييس. المدربون محترفون والسيارات حديثة جدًا. تمكنت من القيادة بثقة بعد فترة قصيرة.",
-            rating: 5,
-        },
-        {
-            name: "محمود الخطيب",
-            role: "متدرب فئة د1",
-            review: "أفضل مدرسة قيادة في دمشق. التدريب العملي دقيق وشامل، والمعاملة راقية جداً من كافة الكوادر.",
-            rating: 5,
-        },
-        {
-            name: "سارة خليل",
-            role: "متدربة جديدة",
-            review: "كنت أخاف جداً من القيادة، لكن أسلوب التدريب هنا ساعدني على التخلص من الخوف واجتياز الفحص من المرة الأولى.",
-            rating: 5,
-        },
-    ];
+  const { t } = useTranslation();
 
-    return (
-        <section id="testimonials" className="py-24 bg-grayLight relative">
-            <div className="container mx-auto px-6 lg:px-12">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        className="text-primary font-bold tracking-wider uppercase bg-primary/10 px-4 py-2 rounded-full text-sm inline-block mb-4"
-                    >
-                        آراء المتدربين
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="text-4xl lg:text-5xl font-black text-dark"
-                    >
-                        ماذا يقولون <span className="text-gradient">عنا</span>
-                    </motion.h2>
-                </div>
+  return (
+    <section className="section-padding bg-soft-gradient">
+      <div className="container mx-auto px-6 lg:px-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-14"
+        >
+          <span className="inline-block bg-primaryUltraLight text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            آراء طلابنا
+          </span>
+          <h2 className="text-3xl lg:text-5xl font-black text-dark mb-4">
+            {t("testimonials.title")}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+            {t("testimonials.subtitle")}
+          </p>
+        </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {testimonials.map((testimonial, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ delay: index * 0.2 }}
-                            className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 hover:shadow-premium-hover transition-all group relative"
-                        >
-                            <Quote className="absolute top-6 right-6 text-primary/10" size={48} />
-
-                            <div className="flex gap-1 text-amber-400 mb-6">
-                                {[...Array(testimonial.rating)].map((_, i) => (
-                                    <Star key={i} size={20} fill="currentColor" />
-                                ))}
-                            </div>
-
-                            <p className="text-gray-600 text-lg italic mb-6 leading-relaxed relative z-10">
-                                "{testimonial.review}"
-                            </p>
-
-                            <div className="flex items-center gap-4 mt-auto">
-                                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xl">
-                                    {testimonial.name.charAt(0)}
-                                </div>
-                                <div>
-                                    <h4 className="font-bold text-dark">{testimonial.name}</h4>
-                                    <p className="text-sm text-gray-500">{testimonial.role}</p>
-                                </div>
-                            </div>
-                        </motion.div>
+        {/* Swiper */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+        >
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            spaceBetween={24}
+            slidesPerView={1}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 4000, disableOnInteraction: false }}
+            loop={true}
+            className="pb-12"
+          >
+            {testimonials.map((t, i) => (
+              <SwiperSlide key={i}>
+                <div className="bg-white rounded-3xl p-7 shadow-card border border-gray-100 flex flex-col gap-4 h-full">
+                  {/* Stars */}
+                  <div className="flex gap-1">
+                    {Array.from({ length: t.rating }).map((_, si) => (
+                      <Icon key={si} icon="mdi:star" className="text-amber-400" width={18} />
                     ))}
+                  </div>
+
+                  {/* Quote */}
+                  <div className="relative">
+                    <Icon
+                      icon="mdi:format-quote-open"
+                      className="text-primary/20 absolute -top-2 -start-1"
+                      width={32}
+                    />
+                    <p className="text-gray-600 text-sm leading-relaxed pt-4">
+                      {t.text}
+                    </p>
+                  </div>
+
+                  {/* Author */}
+                  <div className="flex items-center gap-3 mt-auto pt-4 border-t border-gray-100">
+                    <img
+                      src={t.avatar}
+                      alt={t.name}
+                      className="w-12 h-12 rounded-full object-cover border-2 border-primaryLight"
+                    />
+                    <div>
+                      <div className="font-bold text-dark text-sm">{t.name}</div>
+                      <div className="text-gray-400 text-xs">{t.role}</div>
+                    </div>
+                  </div>
                 </div>
-            </div>
-        </section>
-    );
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </motion.div>
+      </div>
+    </section>
+  );
 }

@@ -1,135 +1,149 @@
 import { motion } from "framer-motion";
-import { Car, Clock, Map, BookOpen, Activity } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Icon } from "@iconify/react";
+
+const courses = [
+  {
+    icon: "mdi:school-outline",
+    key: "beginner",
+    duration: "6",
+    price: "150",
+    includes: ["20 ساعة عملية", "10 ساعات نظرية", "محاكاة الاختبار", "مدرب خاص"],
+    popular: false,
+    color: "from-blue-500 to-blue-600",
+    lightColor: "bg-blue-50",
+    textColor: "text-blue-500",
+  },
+  {
+    icon: "mdi:steering",
+    key: "advanced",
+    duration: "4",
+    price: "120",
+    includes: ["15 ساعة عملية", "5 ساعات مراجعة", "تقييم مهاري", "شهادة متقدم"],
+    popular: false,
+    color: "from-purple-500 to-purple-600",
+    lightColor: "bg-purple-50",
+    textColor: "text-purple-500",
+  },
+  {
+    icon: "mdi:account-star",
+    key: "private",
+    duration: "3",
+    price: "200",
+    includes: ["جلسات فردية", "جدول مرن", "تقرير تقدم أسبوعي", "أولوية الحجز"],
+    popular: true,
+    color: "from-primary to-primaryDark",
+    lightColor: "bg-primaryUltraLight",
+    textColor: "text-primary",
+  },
+  {
+    icon: "mdi:book-open-variant",
+    key: "theory",
+    duration: "2",
+    price: "80",
+    includes: ["كتاب نظري كامل", "اختبارات تدريبية", "فيديوهات تعليمية", "توجيه مستمر"],
+    popular: false,
+    color: "from-amber-500 to-orange-500",
+    lightColor: "bg-amber-50",
+    textColor: "text-amber-500",
+  },
+];
 
 export default function ServicesSection() {
-    const services = [
-        {
-            icon: <Car size={48} />,
-            title: "تعليم قيادة للمبتدئين",
-            description: "برنامج شامل ينقلك من الصفر إلى إتقان القيادة بأمان وثقة تامة.",
-            features: ["أساسيات القيادة", "التدريب على المواقف", "التحكم بالسيارة"],
-            color: "from-primary to-primaryDark",
-            delay: 0,
-            featured: true,
-        },
-        {
-            icon: <Clock size={48} />,
-            title: "دروس قيادة مكثفة",
-            description: "برنامج سريع لأصحاب الوقت الضيق للوصول إلى الجاهزية بأسرع وقت.",
-            features: ["حصص يومية", "تركيز عالٍ", "تقييم مستمر"],
-            color: "from-emerald-400 to-emerald-600",
-            delay: 0.2,
-        },
-        {
-            icon: <Map size={48} />,
-            title: "تدريب عملي داخل المدينة",
-            description: "التأهيل التام للقيادة في الازدحام المروري والتقاطعات المعقدة.",
-            features: ["التعامل مع الازدحام", "الإشارات المرورية", "الركن الموازي"],
-            color: "from-emerald-400 to-emerald-600",
-            delay: 0.4,
-        },
-        {
-            icon: <BookOpen size={48} />,
-            title: "تعليم أساسيات القيادة",
-            description: "تعلم قوانين السير، الإشارات المروية، والفحص الميكانيكي البسيط.",
-            features: ["قوانين السير", "الأسعافات الأولية", "المعرفة الميكانيكية"],
-            color: "from-emerald-400 to-emerald-600",
-            delay: 0.6,
-        },
-        {
-            icon: <Activity size={48} />,
-            title: "جلسات تقوية المهارات",
-            description: "جلسات مخصصة لحاملي الرخص الذين يرغبون باستعادة ثقتهم ومهاراتهم.",
-            features: ["كسر حاجز الخوف", "القيادة الليلية", "الطرق السريعة"],
-            color: "from-emerald-400 to-emerald-600",
-            delay: 0.8,
-        },
-    ];
+  const { t } = useTranslation();
 
-    return (
-        <section id="services" className="py-24 bg-white relative">
-            <div className="container mx-auto px-6 lg:px-12">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        className="text-primary font-bold tracking-wider uppercase bg-primary/10 px-4 py-2 rounded-full text-sm inline-block mb-4"
-                    >
-                        خدماتنا
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="text-4xl lg:text-5xl font-black text-dark"
-                    >
-                        برامج <span className="text-gradient">التدريب المتاحة</span>
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-gray-600 mt-6 text-lg"
-                    >
-                        نحن نقدم مجموعة متكاملة من الخدمات التي تلبي كافة احتياجاتك لتصبح سائقاً محترفاً.
-                    </motion.p>
+  return (
+    <section id="services" className="section-padding bg-soft-gradient">
+      <div className="container mx-auto px-6 lg:px-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <span className="inline-block bg-primaryUltraLight text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            برامجنا
+          </span>
+          <h2 className="text-3xl lg:text-5xl font-black text-dark mb-4">
+            {t("courses.title")}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+            {t("courses.subtitle")}
+          </p>
+        </motion.div>
+
+        {/* Course Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {courses.map((course, i) => (
+            <motion.div
+              key={course.key}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className={`relative bg-white rounded-3xl p-6 shadow-card hover:shadow-card-hover border transition-all duration-300 card-hover flex flex-col ${
+                course.popular ? "border-primary/30" : "border-gray-100"
+              }`}
+            >
+              {/* Popular Badge */}
+              {course.popular && (
+                <div className="absolute -top-3 start-1/2 -translate-x-1/2 bg-green-gradient text-white text-xs font-bold px-4 py-1 rounded-full shadow-glow flex items-center gap-1">
+                  <Icon icon="mdi:star" width={12} />
+                  الأكثر طلباً
                 </div>
+              )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch justify-center">
-                    {services.map((service, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 50 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.6, delay: service.delay }}
-                            className={`relative bg-white rounded-3xl p-8 flex flex-col transition-transform hover:-translate-y-4 ${service.featured
-                                ? "shadow-2xl border-2 border-primary transform md:-translate-y-4 z-10"
-                                : "shadow-xl border border-gray-100 opacity-90 hover:opacity-100"
-                                }`}
-                        >
-                            {service.featured && (
-                                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-primary to-primaryDark text-white px-6 py-1 rounded-full text-sm font-bold shadow-md">
-                                    الأكثر طلباً
-                                </div>
-                            )}
+              {/* Icon & Title */}
+              <div className={`${course.lightColor} w-14 h-14 rounded-2xl flex items-center justify-center mb-4`}>
+                <Icon icon={course.icon} className={course.textColor} width={28} />
+              </div>
 
-                            <div className={`w-20 h-20 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br ${service.color} shadow-lg mb-8 mx-auto shrink-0`}>
-                                {service.icon}
-                            </div>
+              <h3 className="text-lg font-bold text-dark mb-2">
+                {t(`courses.${course.key}`)}
+              </h3>
+              <p className="text-gray-500 text-sm mb-4 leading-relaxed flex-grow">
+                {t(`courses.${course.key}Desc`)}
+              </p>
 
-                            <h3 className="text-2xl font-bold text-center text-dark mb-4 group-hover:text-primary transition-colors">
-                                {service.title}
-                            </h3>
-
-                            <p className="text-gray-600 text-center mb-8 flex-grow">
-                                {service.description}
-                            </p>
-
-                            <ul className="space-y-3 mb-8">
-                                {service.features.map((feature, i) => (
-                                    <li key={i} className="flex items-center gap-2 text-dark font-medium justify-center">
-                                        <span className="w-2 h-2 rounded-full bg-primary inline-block"></span>
-                                        {feature}
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="text-center mt-auto">
-                                <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className={`w-full py-4 rounded-xl font-bold transition-all shadow-md ${service.featured
-                                        ? "bg-primary text-white hover:bg-primaryDark hover:shadow-premium-hover"
-                                        : "bg-gray-100 text-dark hover:bg-gray-200"
-                                        }`}
-                                >
-                                    سجل في البرنامج
-                                </motion.button>
-                            </div>
-                        </motion.div>
-                    ))}
+              {/* Price & Duration */}
+              <div className="flex items-center justify-between mb-4 py-3 border-y border-gray-100">
+                <div>
+                  <span className="text-2xl font-black text-dark">{course.price}</span>
+                  <span className="text-sm text-gray-400 ms-1">{t("courses.kwd")}</span>
                 </div>
-            </div>
-        </section>
-    );
+                <div className="text-end">
+                  <span className="text-sm text-gray-500">{course.duration} {t("courses.weeks")}</span>
+                </div>
+              </div>
+
+              {/* Includes */}
+              <ul className="flex flex-col gap-1.5 mb-6">
+                {course.includes.map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
+                    <Icon icon="mdi:check-circle" className="text-primary shrink-0" width={16} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {/* CTA */}
+              <Link
+                to="/contact"
+                className={`w-full text-center py-3 rounded-2xl font-bold text-sm transition-all duration-300 ${
+                  course.popular
+                    ? "bg-green-gradient text-white shadow-premium hover:shadow-premium-hover"
+                    : "border-2 border-gray-200 text-dark hover:border-primary hover:text-primary"
+                }`}
+              >
+                {t("courses.bookNow")}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

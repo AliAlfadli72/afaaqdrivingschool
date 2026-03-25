@@ -1,87 +1,74 @@
 import { motion } from "framer-motion";
-import { PhoneCall, CalendarPlus } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "@iconify/react";
+
+const steps = [
+  { num: "01", icon: "mdi:clipboard-text-outline", key: "s1" },
+  { num: "02", icon: "mdi:book-open-page-variant", key: "s2" },
+  { num: "03", icon: "mdi:car-side", key: "s3" },
+  { num: "04", icon: "mdi:card-account-details", key: "s4" },
+];
 
 export default function StepsSection() {
-    const steps = [
-        {
-            id: "01",
-            icon: <PhoneCall size={32} />,
-            title: "تواصل معنا",
-            description: "تواصل عبر الهاتف أو واتساب للتعرف على المدرسة.",
-        },
-        {
-            id: "02",
-            icon: <CalendarPlus size={32} />,
-            title: "تحديد الموعد",
-            description: "اختر الموعد الذي يناسبك لزيارتنا وإتمام التسجيل.",
-        },
-        // {
-        //     id: "03",
-        //     icon: <ListSelect size={32} />,
-        //     title: "اختيار البرنامج",
-        //     description: "أخبرنا بمستواك لنحدد لك البرنامج أو الفئة المناسبة.",
-        // },
-        // {
-        //     id: "04",
-        //     icon: <SteeringWheel size={32} />,
-        //     title: "بدء التدريب",
-        //     description: "انطلق بسياراتنا المجهزة وابدأ رحلة القيادة بثقة.",
-        // },
-    ];
+  const { t } = useTranslation();
 
-    return (
-        <section id="steps" className="py-24 bg-dark text-white relative overflow-hidden">
-            {/* Background Decor */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl -mx-32 -my-32"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -mx-32 -my-32"></div>
+  return (
+    <section id="steps" className="section-padding bg-white">
+      <div className="container mx-auto px-6 lg:px-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <span className="inline-block bg-primaryUltraLight text-primary text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+            خطواتنا
+          </span>
+          <h2 className="text-3xl lg:text-5xl font-black text-dark mb-4">
+            {t("steps.title")}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+            {t("steps.subtitle")}
+          </p>
+        </motion.div>
 
-            <div className="container mx-auto px-6 lg:px-12 relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-20">
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        className="text-primary font-bold tracking-wider uppercase bg-primary/20 px-4 py-2 rounded-full text-sm inline-block mb-4"
-                    >
-                        مسار الحصول على الرخصة
-                    </motion.span>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="text-4xl lg:text-5xl font-black"
-                    >
-                        خطوات <span className="text-primary">التسجيل</span>
-                    </motion.h2>
+        {/* Steps */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          {/* Connector line (desktop) */}
+          <div className="absolute top-10 start-[12.5%] end-[12.5%] h-0.5 bg-gradient-to-r from-primaryLight via-primary to-primaryLight hidden lg:block" />
+
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.key}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15, duration: 0.6 }}
+              className="flex flex-col items-center text-center relative"
+            >
+              {/* Step circle */}
+              <div className="relative z-10 mb-6">
+                <div className="w-20 h-20 bg-green-gradient rounded-full flex items-center justify-center shadow-glow animate-pulse-green">
+                  <Icon icon={step.icon} className="text-white" width={32} />
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
-                    {/* Connecting Line */}
-                    <div className="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent -translate-y-1/2 z-0"></div>
-
-                    {steps.map((step, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ delay: index * 0.2, type: "spring", stiffness: 100 }}
-                            className="relative z-10 flex flex-col items-center text-center group"
-                        >
-                            <div className="relative w-24 h-24 rounded-full bg-dark border-4 border-gray-800 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white group-hover:border-primaryDark transition-all duration-300 shadow-premium">
-                                {step.icon}
-                                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-primaryDark flex items-center justify-center text-white text-xs font-bold shadow-md">
-                                    {step.id}
-                                </div>
-                            </div>
-                            <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
-                                {step.title}
-                            </h3>
-                            <p className="text-gray-400 leading-relaxed text-sm">
-                                {step.description}
-                            </p>
-                        </motion.div>
-                    ))}
+                {/* Step number badge */}
+                <div className="absolute -top-2 -end-2 bg-white text-primary border-2 border-primary rounded-full w-7 h-7 flex items-center justify-center text-xs font-black shadow-sm">
+                  {step.num}
                 </div>
-            </div>
-        </section>
-    );
+              </div>
+
+              <h3 className="text-xl font-bold text-dark mb-2">
+                {t(`steps.${step.key}`)}
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed max-w-[180px]">
+                {t(`steps.${step.key}Desc`)}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
